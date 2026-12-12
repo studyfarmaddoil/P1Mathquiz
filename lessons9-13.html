@@ -83,7 +83,8 @@ put(17,['巴士有 '+a+' 架，的士比巴士多 '+b+' 架，的士有多少？
 put(20,['圖中共有多少粒？','取走橙色一組，剩多少粒？','兩組相差多少粒？','要令藍色一組與橙色一組一樣多，藍色應有多少粒？','兩組合起來後取走 '+b+' 粒，剩多少？'][k],[n,a,Math.abs(a-b),b,a][k],L,pictureRow(a,'🔵','藍色')+pictureRow(b,'🟠','橙色'));
 let s=i%5;put(9,['這是哪種立體圖形？','這個圖形能沿曲面滾動嗎？','這個圖形有平面嗎？','這個圖形有尖頂嗎？','這個圖形有兩個相同的平行底面嗎？'][Math.floor(i/5)%5],[solids[s][0],[0,3,4].includes(s)?'是':'否',s!==0?'是':'否',[2,4].includes(s)?'是':'否',[1,3].includes(s)?'是':'否'][Math.floor(i/5)%5],L,solidArt(s,i),Math.floor(i/5)%5===0?solids.map(x=>x[0]):['是','否']);
 put(0,[a+' 是奇數還是偶數？','兩個 '+a+' 相加，結果是奇數還是偶數？',a+' 加 '+b+'，結果是奇數還是偶數？',2*a+' 減 1，結果是奇數還是偶數？','兩個奇數相加，結果是奇數還是偶數？'][k],[(a%2?'奇數':'偶數'),'偶數',n%2?'奇數':'偶數','奇數','偶數'][k],L,'',['奇數','偶數']);
-}return out}
+}return out.map(x=>({...x,level:x.t===18?3:x.t===15?2:x.t===14?2:x.t===17?2:x.t===19?2:x.t===20?2:x.t===12&&x.p.includes('應用')?2:1})).concat(challengeBank())}
+function challengeBank(){let out=[];for(let i=0;i<30;i++){let a=2+i%7,b=Math.min(a,1+Math.floor(i/7)),n=a+b;out.push({...q(18,'★＋'+b+'＝'+n+'。兩個★合起來，再取走1，還有多少？',[f(a,'★'),f(2*a-1,'最後答案')]),level:3});out.push({...q(19,'兩碟各有 '+a+' 粒糖，合起來後吃了 '+b+' 粒，還剩多少？',[f(2*a,'原有總數'),f(2*a-b,'剩餘')]),level:3});if(a>=b)out.push({...q(17,'甲有 '+a+' 粒糖，乙比甲少 '+b+' 粒。兩人合共有多少？',[f(a-b,'乙的數量'),f(2*a-b,'總數')]),level:3})}return out}
 function adaptiveSet(level){let bank=variantBank(),hist=JSON.parse(localStorage.getItem('p1-lessons9-history')||'[]'),counts={};hist.slice(0,10).forEach(h=>(h.wrong||[]).forEach(x=>counts[x.t]=(counts[x.t]||0)+1));let pool=bank.filter(x=>x.level===level).map(x=>({x,r:Math.random()*(1+Math.min(5,counts[x.t]||0))})).sort((a,b)=>b.r-a.r);return pool.slice(0,30).map(x=>x.x)}
 function focusPaper(){
 const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pair=()=>{let a=rand(4,12),b=rand(2,18-a);return [a,b,a+b]}, out=[];
